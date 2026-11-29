@@ -1,0 +1,12 @@
+SOURCE enums/enums.sql;
+SOURCE comunidad/propietario.sql;
+SOURCE comunidad/comunidad.sql;
+SOURCE comunidad/inmueble.sql;
+SOURCE comunidad/contabilidad_vecinos.sql;
+SOURCE reuniones/acta.sql;
+SOURCE reuniones/asistencia.sql;
+SOURCE reuniones/temas_intervenciones.sql;
+SOURCE gastos/proveedor.sql;
+SOURCE gastos/contrato_servicio.sql;
+SOURCE gastos/incidencias_facturas.sql;
+SOURCE relaciones_nm/tablas_intermedias.sql;
