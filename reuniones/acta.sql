@@ -1,8 +1,11 @@
-USE administracion_fincas;
+USE Administracion_Fincas;
 
-CREATE TABLE acta (
+CREATE TABLE Acta (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    fecha_reunion DATETIME NOT NULL,
-    comunidad_id INT NOT NULL,
-    CONSTRAINT fk_acta_comunidad FOREIGN KEY (comunidad_id) REFERENCES comunidad(id) ON DELETE CASCADE
+    fechaReunion DATETIME NOT NULL,
+    Comunidad INT NOT NULL,
+    CONSTRAINT fk_acta_comunidad FOREIGN KEY (Comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE
 );
+
+ALTER TABLE Comunidad
+    ADD CONSTRAINT fk_comunidad_actas FOREIGN KEY (Actas) REFERENCES Acta(id);

@@ -1,14 +1,17 @@
-USE administracion_fincas;
+USE Administracion_Fincas;
 
-CREATE TABLE inmueble (
+CREATE TABLE Inmueble (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    referencia_catastral VARCHAR(20) NOT NULL UNIQUE,
+    referenciacatastral VARCHAR(20) NOT NULL UNIQUE,
     bloque VARCHAR(20) NULL,
     planta VARCHAR(20) NULL,
-    numero VARCHAR(20) NULL,
-    coeficiente_participacion DECIMAL(6, 3) NULL,
-    comunidad_id INT NOT NULL,
-    tipo_id INT NOT NULL,
-    CONSTRAINT fk_inmueble_comunidad FOREIGN KEY (comunidad_id) REFERENCES comunidad(id) ON DELETE CASCADE,
-    CONSTRAINT fk_inmueble_tipo FOREIGN KEY (tipo_id) REFERENCES enum_inmueble(id)
+    `Número` VARCHAR(20) NULL,
+    `coeficientedeParticipación` FLOAT NULL,
+    Comunidad INT NOT NULL,
+    Tipo INT NOT NULL,
+    CONSTRAINT fk_inmueble_comunidad FOREIGN KEY (Comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE,
+    CONSTRAINT fk_inmueble_tipo FOREIGN KEY (Tipo) REFERENCES `Enum inmueble`(id)
 );
+
+ALTER TABLE Propietario
+    ADD CONSTRAINT fk_propietario_inmueble FOREIGN KEY (Inmueble) REFERENCES Inmueble(id);
