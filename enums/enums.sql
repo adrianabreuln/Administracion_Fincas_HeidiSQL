@@ -4,23 +4,23 @@ CREATE DATABASE IF NOT EXISTS Administracion_Fincas
 
 USE Administracion_Fincas;
 
-CREATE TABLE `Enum Servicio` (
+CREATE TABLE EnumServicio (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE `Enum inmueble` (
+CREATE TABLE EnumInmueble (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL UNIQUE
 );
 
-INSERT INTO `Enum Servicio` (nombre) VALUES
+INSERT INTO EnumServicio (nombre) VALUES
 ('Nosolicitado'),
 ('Solicitado'),
 ('Activo'),
 ('Realizado');
 
-INSERT INTO `Enum inmueble` (nombre) VALUES
+INSERT INTO EnumInmueble (nombre) VALUES
 ('Piso'),
 ('Garage'),
 ('Trastero'),

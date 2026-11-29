@@ -18,5 +18,5 @@ CREATE TABLE Intervencion (
     CONSTRAINT fk_intervencion_tema FOREIGN KEY (Tema) REFERENCES Tema(id) ON DELETE CASCADE
 );
 
-ALTER TABLE `Cuota extra`
+ALTER TABLE CuotaExtra
     ADD CONSTRAINT fk_cuota_extra_tema FOREIGN KEY (Tema) REFERENCES Tema(id);

@@ -5,12 +5,12 @@ CREATE TABLE Inmueble (
     referenciacatastral VARCHAR(20) NOT NULL UNIQUE,
     bloque VARCHAR(20) NULL,
     planta VARCHAR(20) NULL,
-    `Número` VARCHAR(20) NULL,
-    `coeficientedeParticipación` FLOAT NULL,
+    Numero VARCHAR(20) NULL,
+    CoeficienteDeParticipacion FLOAT NULL,
     Comunidad INT NOT NULL,
     Tipo INT NOT NULL,
     CONSTRAINT fk_inmueble_comunidad FOREIGN KEY (Comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE,
-    CONSTRAINT fk_inmueble_tipo FOREIGN KEY (Tipo) REFERENCES `Enum inmueble`(id)
+    CONSTRAINT fk_inmueble_tipo FOREIGN KEY (Tipo) REFERENCES EnumInmueble(id)
 );
 
 ALTER TABLE Propietario

@@ -1,17 +1,17 @@
 USE Administracion_Fincas;
 
-CREATE TABLE `Cuota extra` (
+CREATE TABLE CuotaExtra (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    `fecha inicio` DATE NOT NULL,
-    `fecha fin` DATE NOT NULL,
+    fechaInicio DATE NOT NULL,
+    fechaFin DATE NOT NULL,
     importe DECIMAL(10, 2) NOT NULL,
     comunidad INT NOT NULL,
     Tema INT NULL,
     CONSTRAINT fk_cuota_extra_comunidad FOREIGN KEY (comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE,
-    CONSTRAINT chk_cuota_extra_fechas CHECK (`fecha fin` >= `fecha inicio`)
+    CONSTRAINT chk_cuota_extra_fechas CHECK (fechaFin >= fechaInicio)
 );
 
-CREATE TABLE `Cantidad debida` (
+CREATE TABLE CantidadDebida (
     id INT AUTO_INCREMENT PRIMARY KEY,
     periodo INT NOT NULL,
     cantidad DECIMAL(10, 2) NOT NULL DEFAULT 0.00,

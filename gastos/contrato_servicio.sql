@@ -30,7 +30,7 @@ CREATE TABLE Servicio (
     comunidad INT NOT NULL,
     proveedor INT NOT NULL,
     Contrato INT NULL,
-    CONSTRAINT fk_servicio_estado FOREIGN KEY (estado) REFERENCES `Enum Servicio`(id),
+    CONSTRAINT fk_servicio_estado FOREIGN KEY (estado) REFERENCES EnumServicio(id),
     CONSTRAINT fk_servicio_comunidad FOREIGN KEY (comunidad) REFERENCES Comunidad(id),
     CONSTRAINT fk_servicio_proveedor FOREIGN KEY (proveedor) REFERENCES Proveedor(id),
     CONSTRAINT fk_servicio_contrato FOREIGN KEY (Contrato) REFERENCES Contrato(id),
