@@ -10,3 +10,6 @@ SOURCE gastos/proveedor.sql;
 SOURCE gastos/contrato_servicio.sql;
 SOURCE gastos/incidencias_facturas.sql;
 SOURCE relaciones_nm/tablas_intermedias.sql;
+SOURCE constraints_triggers/constraints.sql;
+SOURCE constraints_triggers/triggers.sql;
+SOURCE datos_y_consultas/poblado_datos.sql;
