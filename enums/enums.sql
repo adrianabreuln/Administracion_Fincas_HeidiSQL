@@ -1,4 +1,5 @@
-CREATE DATABASE IF NOT EXISTS Administracion_Fincas
+DROP DATABASE IF EXISTS Administracion_Fincas;
+CREATE DATABASE Administracion_Fincas
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 

@@ -6,7 +6,7 @@ CREATE TABLE Inmueble (
     bloque VARCHAR(20) NULL,
     planta VARCHAR(20) NULL,
     Numero VARCHAR(20) NULL,
-    CoeficienteDeParticipacion FLOAT NULL,
+    CoeficienteDeParticipacion DECIMAL(6, 3) NOT NULL,
     Comunidad INT NOT NULL,
     Tipo INT NOT NULL,
     CONSTRAINT fk_inmueble_comunidad FOREIGN KEY (Comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE,

@@ -6,7 +6,6 @@ CREATE TABLE CuotaExtra (
     fechaFin DATE NOT NULL,
     importe DECIMAL(10, 2) NOT NULL,
     comunidad INT NOT NULL,
-    Tema INT NULL,
     CONSTRAINT fk_cuota_extra_comunidad FOREIGN KEY (comunidad) REFERENCES Comunidad(id) ON DELETE CASCADE,
     CONSTRAINT chk_cuota_extra_fechas CHECK (fechaFin >= fechaInicio)
 );
@@ -17,6 +16,7 @@ CREATE TABLE CantidadDebida (
     cantidad DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
     inmueble INT NOT NULL,
     CONSTRAINT fk_deuda_inmueble FOREIGN KEY (inmueble) REFERENCES Inmueble(id) ON DELETE CASCADE,
+    CONSTRAINT uq_deuda_inmueble_periodo UNIQUE (inmueble, periodo),
     CONSTRAINT chk_deuda_no_negativa CHECK (cantidad >= 0)
 );
 

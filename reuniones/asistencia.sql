@@ -10,6 +10,5 @@ CREATE TABLE Asistencia (
     CONSTRAINT fk_asistencia_representante FOREIGN KEY (Representante) REFERENCES Propietario(id),
     CONSTRAINT fk_asistencia_vecino FOREIGN KEY (Vecino) REFERENCES Propietario(id),
     CONSTRAINT fk_asistencia_acta FOREIGN KEY (Acta) REFERENCES Acta(id) ON DELETE CASCADE,
-    CONSTRAINT fk_asistencia_inmueble FOREIGN KEY (Inmueble) REFERENCES Inmueble(id),
-    CONSTRAINT uq_asistencia_acta_inmueble UNIQUE (Acta, Inmueble)
+    CONSTRAINT uq_asistencia_acta_vecino UNIQUE (Acta, Vecino)
 );
