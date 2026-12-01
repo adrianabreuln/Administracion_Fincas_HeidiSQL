@@ -1,0 +1,122 @@
+ADMINISTRACIÓN DE FINCAS — CAMBIOS PARA HEIDISQL
+
+Origen
+https://github.com/brumenlan/Administracion_Fincas
+Rama main, revisión 57d2dc93e4cfaa596c9f6fb0140437e328a5413c.
+
+Cómo cargar el proyecto
+1. Abre en HeidiSQL una conexión de prácticas a MariaDB con una cuenta que pueda
+   crear bases, tablas, rutinas, usuarios y roles, y conceder los permisos indicados.
+2. En Archivo > Cargar archivo SQL, abre init_all.sql como UTF-8. Las cinco
+   contraseñas que contiene son marcadores del archivo de permisos. Sustitúyelas
+   en tu copia local antes de la primera carga si vas a utilizar esas cuentas.
+3. El primer bloque ejecuta DROP DATABASE IF EXISTS Administracion_Fincas.
+   Si esa base contiene trabajo que quieras conservar, haz una copia antes. F9
+   ejecuta el archivo completo y vuelve a crear la base con los datos de ejemplo.
+   Al final aparecen los resultados de las siete consultas del proyecto.
+
+Archivos
+El origen contenía 18 archivos. Se modificó únicamente init_all.sql y se añadió
+este texto. Los otros 17 archivos conservan sus bytes y rutas originales.
+usuarios_y_permisos.sql ya estaba en el origen y coincide con el adjunto. Por eso
+hay una sola copia, en la raíz. Su SHA-256 es
+f27356092eba3be14de0703674ae8a325595da70c6a2e8592a0e90058861de81.
+
+1. Inicializador
+HeidiSQL no interpreta SOURCE. Se sustituyeron las 15 instrucciones SOURCE por
+el contenido de sus módulos, en el orden original. Se mantienen los delimitadores
+de los procedimientos y disparadores. A continuación se incorporó el bloque
+adaptado de permisos y, al final, datos_y_consultas/consultas.sql íntegro.
+El borrado y la creación inicial de la base ya figuraban en enums/enums.sql.
+
+2. Una clave foránea que el original no puede crear
+reuniones/temas_intervenciones.sql intenta crear fk_cuota_extra_tema, que uniría
+CuotaExtra.Tema con Tema.id. comunidad/contabilidad_vecinos.sql nunca declara la
+columna CuotaExtra.Tema. MariaDB devuelve el error 1072 al añadir esta clave.
+Para respetar los atributos originales, solo se dejó comentado ese ALTER TABLE
+dentro del init. La base cargada carece de esa relación. Todos los CREATE TABLE
+se reproducen tal como aparecen en el origen. Los ficheros de ambas tablas
+conservan también el texto original.
+
+3. Cuatro INSERT de ejemplo que omiten una columna obligatoria
+Las columnas siguientes ya eran NOT NULL y carecían de valor por defecto.
+En la copia de los INSERT dentro del init se añadieron únicamente la columna
+omitida y su valor en cada fila. Se conservaron todos los valores anteriores.
+
+  Asistencia.Inmueble
+    Las asistencias 1, 2, 3, 4 y 5 reciben los inmuebles 1, 2, 3, 6 y 7.
+    Se usó el inmueble principal del vecino titular, también vinculado en IP.
+    En la asistencia delegada se tomó el inmueble del titular.
+
+  IngresoVecino.Inmueble
+    Los ingresos 1 y 2 reciben los inmuebles 1 y 7, los principales de los propietarios
+    1 y 6 que realizan esos ingresos.
+
+  Contrato.Comunidad
+    Los contratos 1, 2 y 3 reciben las comunidades 1, 1 y 2, las que declara la fila
+    del proveedor de cada contrato. El proveedor 2 presta servicio a dos
+    comunidades según CP. Para el contrato 2 se usó su campo Proveedor.Comunidad.
+
+  Factura.Proveedor
+    Las facturas 1, 2, 3, 4 y 5 reciben los proveedores 1, 2, 3, 4 y 4.
+    En las facturas 1, 2, 3 y 5 el proveedor procede del servicio facturado.
+    El presupuesto 4 no tiene servicio. Se tomó el proveedor 4 de la incidencia
+    2, que cita ese presupuesto y registra a ese proveedor como subcontrata.
+
+4. Usuarios y permisos aplicados por el init
+El adjunto usa gestoria_bd y el proyecto crea Administracion_Fincas. En el init
+los GRANT emplean el nombre real de la base y los identificadores del DDL.
+En el permiso de lectura global de rol_administradora se escapa el guion bajo
+para limitar el permiso al nombre literal de esta base.
+
+  titularidad                         -> IP
+  incidencia                          -> Incidencias
+  incidencia.fecha_resolucion         -> Incidencias.fechaResolucion
+  propietario.nif                     -> Propietario.NIF
+  propietario.nombre_apellidos_o_razon_social -> Propietario.nombre
+  propietario_telefono.telefono       -> Propietario.NTlf1 y NTlf2
+  propietario_correo.correo           -> Propietario.Correo1 y Correo2
+
+  rol_administradora conserva SELECT en toda la base y puede insertar o
+  actualizar Comunidad, Inmueble, Propietario, IP y Proveedor.
+
+  rol_contable, rol_ingeniero y rol_administrativo reciben SELECT en Comunidad,
+  Inmueble, Propietario, IP, Proveedor, Contrato, Servicio, Incidencias, Factura,
+  Acta y Asistencia. Leer Propietario también permite consultar sus contactos.
+
+  rol_ingeniero conserva INSERT y UPDATE en Servicio. En Incidencias puede
+  insertar y puede actualizar estado, fechaResolucion y solucion.
+
+  rol_administrativo puede actualizar NIF, nombre, direccion, NTlf1, NTlf2,
+  Correo1 y Correo2 en Propietario. Dar de alta un teléfono o correo en este
+  modelo consiste en rellenar una de esas columnas en un propietario existente.
+  La administradora ya dispone de ese permiso por su acceso a Propietario.
+
+  Se mantienen los nombres de los cuatro roles, las cinco cuentas @localhost y
+  sus roles predeterminados. CREATE ROLE y CREATE USER llevan IF NOT EXISTS
+  para permitir una segunda carga, ya que las cuentas y roles sobreviven al
+  DROP DATABASE. Una segunda ejecución conserva las contraseñas existentes.
+
+5. Permisos del adjunto que quedan sin aplicar
+  Queda pendiente el SELECT sobre cuota para contable, ingeniero y administrativo.
+  El modelo distingue CuotaExtra, CantidadDebida y la cuota ordinaria calculada en una consulta.
+  El adjunto no precisa cuál corresponde al permiso sobre la cuota genérica.
+
+  Quedan pendientes en anotacion_contable el SELECT para contable, ingeniero y
+  administrativo, el UPDATE para la administradora y el INSERT y UPDATE para el contable. El esquema
+  no declara un libro de anotaciones equivalente. IngresoVecino solo registra
+  ingresos de propietarios. Como resultado, rol_contable queda con solo lectura.
+
+  Queda pendiente el INSERT sobre gasto_administracion para la administradora.
+  Ninguna tabla representa específicamente ese registro de gastos.
+
+  El INSERT en propietario_telefono y propietario_correo requeriría tablas de
+  contacto separadas. Se cubre el alta y la corrección del contacto por UPDATE de
+  sus columnas, sin conceder al personal administrativo el alta de propietarios.
+
+6. Resultado de la prueba
+Se ejecutó dos veces el init completo en una instancia aislada de MariaDB 13.0.2.
+En ambas cargas se comprobaron 21 tablas, los nombres y el orden de sus 121
+columnas, 40 claves foráneas, 12 disparadores, 5 procedimientos y 88 filas de
+ejemplo. Se ejecutaron las siete consultas y se comprobaron los cuatro roles,
+las cinco cuentas con sus roles predeterminados y los permisos sobre columnas.
